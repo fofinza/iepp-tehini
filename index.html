@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEPP Téhini - Inspection de l'Enseignement Préscolaire et Primaire</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0A3B71',
+                            blueDark: '#06264C',
+                            blueLight: '#1E5AA8',
+                            green: '#059669',
+                            greenLight: '#10B981',
+                            gold: '#D97706',
+                            bgLight: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-brand-blue selection:text-white">
+
+    <!-- Top Contact & Accessibility Bar -->
+    <div class="bg-brand-blueDark text-white text-xs py-2 px-4 border-b border-blue-900/50">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-4">
+                <span><i class="fa-solid fa-location-dot text-brand-greenLight mr-1"></i> DRENA Bouna - Circonscription de Téhini</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-phone text-brand-greenLight mr-1"></i> +225 27 07 20 22 96</span>
+                <span class="hidden lg:inline"><i class="fa-solid fa-envelope text-brand-greenLight mr-1"></i> iepptehini@education.gouv.ci</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span class="bg-emerald-900/80 text-emerald-300 text-[10px] px-2 py-0.5 rounded-full font-semibold border border-emerald-500/30">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> Portail Officiel MENA
+                </span>
+                <button onclick="openLoginModal()" class="bg-brand-blueLight hover:bg-blue-600 text-white px-2.5 py-1 rounded text-xs transition flex items-center gap-1 font-medium shadow-sm">
+                    <i class="fa-solid fa-lock text-[11px]"></i> Espace Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Branding / Logo -->
+                <a href="#accueil" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-brand-blue to-brand-blueDark rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:scale-105 transition-transform border-2 border-brand-greenLight">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-brand-green uppercase tracking-wider">République de Côte d'Ivoire</div>
+                        <div class="text-lg font-extrabold text-brand-blue leading-tight">IEPP TÉHINI</div>
+                        <div class="text-[11px] text-slate-500 font-medium hidden sm:block">Inspection de l'Enseignement Préscolaire et Primaire</div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#accueil" class="px-3 py-2 text-sm font-semibold text-brand-blue hover:text-brand-green transition rounded-lg hover:bg-slate-50">Accueil</a>
+                    <a href="#presentation" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-blue transition rounded-lg hover:bg-slate-50">Présentation & Équipes</a>
+                    <a href="#fichiers" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-blue transition rounded-lg hover:bg-slate-50">Documents & Circulaires</a>
+                    <a href="#examens" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-blue transition rounded-lg hover:bg-slate-50">CEPE & Examens</a>
+                    <a href="#suggestions" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-blue transition rounded-lg hover:bg-slate-50">Suggestions & Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-brand-blue bg-blue-50">Accueil</a>
+            <a href="#presentation" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Présentation & Organigramme</a>
+            <a href="#fichiers" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Espace Documents</a>
+            <a href="#examens" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Examens & Concours</a>
+            <a href="#suggestions" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Espace Suggestions & Messages</a>
+            <button onclick="toggleMobileMenu(); openLoginModal();" class="w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-brand-blue flex items-center justify-between">
+                <span>Espace Administration</span>
+                <i class="fa-solid fa-lock"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Flash Info Banner -->
+    <div id="flashBanner" class="bg-amber-500 text-slate-900 py-2.5 px-4 shadow-inner border-b border-amber-600/30">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 text-sm font-semibold">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <span class="bg-slate-900 text-amber-400 text-xs px-2.5 py-1 rounded-full uppercase tracking-wider font-extrabold flex items-center shrink-0">
+                    <i class="fa-solid fa-bell mr-1.5 animate-bounce"></i> Flash Info
+                </span>
+                <span id="flashText" class="truncate">
+                    Rentrée Scolaire & Inscriptions Maternelles : L'Inspectrice invitent les parents d'élèves à finaliser les inscriptions pour l'année en cours.
+                </span>
+            </div>
+            <button onclick="dismissFlash()" class="text-slate-900 hover:text-black shrink-0 p-1">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+    </div>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section id="accueil" class="relative bg-gradient-to-br from-brand-blueDark via-brand-blue to-slate-900 text-white py-16 lg:py-24 overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hero Content -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center space-x-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-full text-xs font-semibold">
+                            <i class="fa-solid fa-school-flag"></i>
+                            <span>Circonscription Pédagogique du Bounkani</span>
+                        </div>
+                        
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                            Au service d'une éducation de qualité dans le département de <span class="text-brand-greenLight underline decoration-brand-greenLight/40">Téhini</span>.
+                        </h1>
+                        
+                        <p class="text-slate-200 text-base sm:text-lg font-light leading-relaxed">
+                            Bienvenue sur le portail officiel de l'Inspection de l'Enseignement Préscolaire et Primaire. Retrouvez vos démarches administratives, les circulaires officielles, les fiches de suivi et l'espace interactif réservé aux parents et directeurs.
+                        </p>
+
+                        <!-- Quick CTAs -->
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <a href="#fichiers" class="bg-brand-green hover:bg-emerald-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition duration-200 flex items-center space-x-2">
+                                <i class="fa-solid fa-file-arrow-down"></i>
+                                <span>Télécharger un Document</span>
+                            </a>
+                            <a href="#suggestions" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl border border-white/20 transition duration-200 flex items-center space-x-2 backdrop-blur-sm">
+                                <i class="fa-solid fa-paper-plane text-brand-greenLight"></i>
+                                <span>Envoyer un Message Privé</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Inspector Spotlight Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border-4 border-white/20 relative">
+                            <div class="absolute -top-4 -right-4 bg-brand-green text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md uppercase">
+                                Chef de Circonscription
+                            </div>
+                            
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-16 h-16 rounded-full bg-slate-200 border-2 border-brand-blue overflow-hidden flex-shrink-0 flex items-center justify-center text-slate-400 text-2xl font-bold bg-gradient-to-br from-blue-100 to-emerald-100">
+                                    <i class="fa-solid fa-user-tie text-brand-blue"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-brand-blue">Mme BROU Viviane</h3>
+                                    <p class="text-xs font-semibold text-brand-green uppercase tracking-wide">Inspectrice (IEP)</p>
+                                    <p class="text-xs text-slate-500">Circonsctiption de Téhini</p>
+                                </div>
+                            </div>
+                            
+                            <blockquote class="text-sm text-slate-600 italic border-l-4 border-brand-green pl-3 my-4 leading-relaxed">
+                                « Notre priorité absolue reste la scolarisation effective de tous les enfants du département, l'excellence de l'apprentissage dès le préscolaire et l'accompagnement constant de nos enseignants sur le terrain. »
+                            </blockquote>
+
+                            <div class="pt-2 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+                                <span><i class="fa-solid fa-map-pin text-brand-green mr-1"></i> Bâtiment IEPP, Téhini Ville</span>
+                                <a href="#presentation" class="font-bold text-brand-blue hover:underline">En savoir plus &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Metrics Section -->
+        <section class="py-8 bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="text-3xl font-extrabold text-brand-blue mb-1">23</div>
+                        <div class="text-xs font-semibold text-slate-600 uppercase">Écoles Primaires & Maternelles</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="text-3xl font-extrabold text-brand-green mb-1">185+</div>
+                        <div class="text-xs font-semibold text-slate-600 uppercase">Enseignants & Encadrants</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="text-3xl font-extrabold text-brand-blue mb-1">4 820</div>
+                        <div class="text-xs font-semibold text-slate-600 uppercase">Élèves Inscrits</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="text-3xl font-extrabold text-brand-gold mb-1">4</div>
+                        <div class="text-xs font-semibold text-slate-600 uppercase">Secteurs Pédagogiques</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Présentation & Annuaire des Responsables -->
+        <section id="presentation" class="py-16 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs font-bold text-brand-green uppercase tracking-wider mb-2">Organisation & Direction</h2>
+                    <p class="text-3xl font-extrabold text-brand-blue">Organigramme & Annuaires des Acteurs</p>
+                    <p class="text-slate-600 mt-2 text-sm">Retrouvez la liste des inspecteurs, conseillers pédagogiques et directeurs d'écoles actuels de la circonscription de Téhini.</p>
+                </div>
+
+                <!-- Tabs Header -->
+                <div class="flex justify-center border-b border-slate-200 mb-8 overflow-x-auto">
+                    <button onclick="switchTab('equipe')" id="tab-equipe" class="tab-btn active px-6 py-3 font-semibold text-sm border-b-2 border-brand-blue text-brand-blue flex items-center space-x-2 whitespace-nowrap">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>Équipe d'Encadrement & Conseillers</span>
+                    </button>
+                    <button onclick="switchTab('directeurs')" id="tab-directeurs" class="tab-btn px-6 py-3 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center space-x-2 whitespace-nowrap">
+                        <i class="fa-solid fa-school"></i>
+                        <span>Directeurs d'Écoles Actuels</span>
+                    </button>
+                </div>
+
+                <!-- Tab 1: Inspection & CP -->
+                <div id="content-equipe" class="tab-content space-y-8">
+                    <!-- Inspectrice Card -->
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200">
+                        <div class="flex flex-col md:flex-row items-center gap-6">
+                            <div class="w-24 h-24 rounded-full bg-brand-blue text-white flex items-center justify-center text-3xl font-bold border-4 border-emerald-100 shrink-0">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div class="text-center md:text-left space-y-1">
+                                <span class="bg-blue-100 text-brand-blue text-xs font-bold px-2.5 py-0.5 rounded-full">Chef de Circonscription</span>
+                                <h3 class="text-2xl font-bold text-slate-900">Mme BROU Viviane</h3>
+                                <p class="text-sm font-medium text-brand-green">Inspectrice de l'Enseignement Préscolaire et Primaire (IEP)</p>
+                                <p class="text-xs text-slate-500">Supervision administrative et pédagogique de la circonscription de Téhini.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conseillers Pédagogiques Grid -->
+                    <div>
+                        <h3 class="text-lg font-bold text-brand-blue mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-chalkboard-user text-brand-green"></i> Conseillers Pédagogiques (CP) & Agents
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cpGrid">
+                            <!-- Items inserted by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Directeurs d'Écoles -->
+                <div id="content-directeurs" class="tab-content hidden">
+                    <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                        <div class="p-4 bg-slate-100 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <div class="relative w-full sm:w-72">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-sm"></i>
+                                <input type="text" id="searchDirector" onkeyup="filterDirectors()" placeholder="Rechercher un directeur ou une école..." class="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                            </div>
+                            <span class="text-xs text-slate-500 font-medium">Liste officielle à jour</span>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm text-slate-600">
+                                <thead class="bg-slate-50 text-slate-700 uppercase text-xs font-bold border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-3.5 px-4">Nom & Prénom du Directeur</th>
+                                        <th class="py-3.5 px-4">Établissement Scolaire</th>
+                                        <th class="py-3.5 px-4">Secteur</th>
+                                        <th class="py-3.5 px-4">Statut / Cycle</th>
+                                        <th class="py-3.5 px-4 text-right">Contact Pro</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="directorsTableBody" class="divide-y divide-slate-100">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section: Documents & Circulaires Téléchargeables -->
+        <section id="fichiers" class="py-16 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+                    <div>
+                        <h2 class="text-xs font-bold text-brand-green uppercase tracking-wider mb-1">Espace Téléchargement</h2>
+                        <h3 class="text-3xl font-extrabold text-brand-blue">Documents, Circulaires & Formulaires</h3>
+                        <p class="text-slate-600 text-sm mt-1">Accédez directement aux fiches administratives, notes d'information et ressources pédagogiques.</p>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2 bg-slate-100 p-1 rounded-xl border border-slate-200 w-full md:w-auto">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 ml-3"></i>
+                        <input type="text" id="searchDocInput" onkeyup="renderDocuments()" placeholder="Rechercher un document (ex: Congé, CEPE)..." class="bg-transparent border-none text-sm px-2 py-1.5 focus:outline-none w-full md:w-64">
+                    </div>
+                </div>
+
+                <!-- Documents Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="documentsGrid">
+                    <!-- Dynamic rendering via JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section: Suggestions & Messages Privés pour Parents et Directeurs -->
+        <section id="suggestions" class="py-16 bg-slate-900 text-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                            Écoute & Proximité
+                        </span>
+                        <h2 class="text-3xl font-extrabold text-white">Espace Messages Privés & Suggestions</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Vous êtes <strong>parent d'élève</strong> ou <strong>directeur d'école</strong> ? Utilisez ce canal direct et sécurisé pour transmettre vos suggestions, poser vos questions ou adresser un message privé à l'administration de l'IEPP Téhini.
+                        </p>
+                        
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-brand-greenLight flex items-center justify-center font-bold shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Confidentialité Garantie</h4>
+                                    <p class="text-xs text-slate-400">Seule l'administration munie des accès réservés peut lire votre message.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-reply"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Traitement Rapide</h4>
+                                    <p class="text-xs text-slate-400">Les demandes sont transmises directement aux services compétents de l'inspection.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Form Card -->
+                    <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                        <h3 class="text-xl font-bold text-brand-blue mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-envelope-open-text text-brand-green"></i> Envoyer un Message à l'Administration
+                        </h3>
+
+                        <form id="suggestionForm" onsubmit="handleSendSuggestion(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Vous êtes *</label>
+                                    <select id="senderRole" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                                        <option value="Parent d'Élève">Parent d'Élève</option>
+                                        <option value="Directeur d'École">Directeur d'École</option>
+                                        <option value="Enseignant">Enseignant / Instituteur</option>
+                                        <option value="Autre Partenaire">Autre / Habitant de Téhini</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nom & Prénom *</label>
+                                    <input type="text" id="senderName" required placeholder="Ex: Kouamé N'Dri" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Téléphone / WhatsApp *</label>
+                                    <input type="tel" id="senderPhone" required placeholder="07 00 00 00 00" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">École Concernée</label>
+                                    <input type="text" id="senderSchool" placeholder="Ex: EPP Téhini 1 ou Gogo" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Objet du Message *</label>
+                                <input type="text" id="msgSubject" required placeholder="Ex: Suggestion pour le cantine scolaire / Demande de renseignement" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contenu de votre message / Suggestion *</label>
+                                <textarea id="msgBody" rows="4" required placeholder="Rédigez clairement votre message ici..." class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-blue hover:bg-brand-blueDark text-white font-bold py-3 px-6 rounded-xl shadow-md transition flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Envoyer Confidentiellement</span>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Examens & CEPE -->
+        <section id="examens" class="py-16 bg-slate-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold text-brand-green uppercase tracking-wider">Examens Nationaux</span>
+                    <h2 class="text-3xl font-extrabold text-brand-blue">CEPE & Évaluations Départementales</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="w-12 h-12 bg-blue-100 text-brand-blue rounded-lg flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Calendrier des Épreuves</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">Dates des examens blancs départementaux et de la session officielle du CEPE pour la circonscription.</p>
+                        <span class="inline-block text-xs font-semibold text-brand-green">Voir le calendrier officiel &rarr;</span>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="w-12 h-12 bg-emerald-100 text-brand-green rounded-lg flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Centres d'Examen</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">Répartition des candidats par centre de composition (Téhini, Gogo, Tougbo).</p>
+                        <span class="inline-block text-xs font-semibold text-brand-green">Liste des centres &rarr;</span>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-square-poll-vertical"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Résultats & Statistiques</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">Publication des taux de réussite au CEPE et classement des écoles de la circonscription.</p>
+                        <span class="inline-block text-xs font-semibold text-brand-green">Consulter les stats &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ADMIN MODAL / PANEL -->
+    <div id="adminModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+            
+            <!-- Admin Header -->
+            <div class="bg-brand-blueDark text-white p-4 sm:p-6 flex justify-between items-center border-b border-blue-900">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-lg bg-brand-green flex items-center justify-center text-white font-bold">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg leading-tight">Espace Administration IEPP Téhini</h3>
+                        <p class="text-xs text-slate-300" id="adminHeaderSub">Connexion requise</p>
+                    </div>
+                </div>
+                <button onclick="closeLoginModal()" class="text-slate-300 hover:text-white text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Area -->
+            <div class="p-6 overflow-y-auto custom-scrollbar flex-grow bg-slate-50">
+                
+                <!-- LOGIN FORM VIEW -->
+                <div id="adminLoginForm" class="max-w-md mx-auto py-8">
+                    <div class="text-center mb-6">
+                        <i class="fa-solid fa-lock text-4xl text-brand-blue mb-3"></i>
+                        <h4 class="text-xl font-bold text-slate-800">Authentification Secrétariat</h4>
+                        <p class="text-xs text-slate-500 mt-1">Saisissez les identifiants d'accès administrateur.</p>
+                    </div>
+
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nom d'utilisateur</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-user absolute left-3 top-3 text-slate-400 text-sm"></i>
+                                <input type="text" id="adminUser" required value="admin" class="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mot de passe</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-key absolute left-3 top-3 text-slate-400 text-sm"></i>
+                                <input type="password" id="adminPass" required value="admin" class="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div id="loginError" class="hidden text-xs text-red-600 bg-red-50 p-2.5 rounded-lg border border-red-200 font-medium text-center">
+                            Identifiants incorrects. Veuillez réessayer.
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-blue hover:bg-brand-blueDark text-white font-bold py-2.5 rounded-lg shadow transition">
+                            Se Connecter
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ADMIN DASHBOARD PANEL (Hidden until authenticated) -->
+                <div id="adminDashboard" class="hidden space-y-6">
+                    
+                    <!-- Admin Navigation Sub-Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex space-x-2">
+                            <button onclick="switchAdminTab('messages')" id="adminTab-messages" class="admin-tab px-4 py-2 text-xs font-bold rounded-lg bg-brand-blue text-white">
+                                <i class="fa-solid fa-inbox mr-1.5"></i> Boîte de Réception (<span id="msgCountBadge">0</span>)
+                            </button>
+                            <button onclick="switchAdminTab('upload')" id="adminTab-upload" class="admin-tab px-4 py-2 text-xs font-bold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+                                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Publier un Document
+                            </button>
+                            <button onclick="switchAdminTab('password')" id="adminTab-password" class="admin-tab px-4 py-2 text-xs font-bold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+                                <i class="fa-solid fa-key mr-1.5"></i> Modifier le Mot de Passe
+                            </button>
+                        </div>
+
+                        <button onclick="adminLogout()" class="text-xs text-red-600 hover:text-red-800 font-bold px-3 py-1.5 rounded bg-red-50 hover:bg-red-100 border border-red-200">
+                            <i class="fa-solid fa-right-from-bracket mr-1"></i> Déconnexion
+                        </button>
+                    </div>
+
+                    <!-- TAB 1: Messages & Suggestions Box -->
+                    <div id="adminContent-messages" class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-slate-800 text-sm">Messages reçus des parents et directeurs</h4>
+                            <span class="text-xs text-slate-500">Mise à jour automatique en temps réel</span>
+                        </div>
+
+                        <div id="messagesList" class="space-y-3">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: Upload Digital Document -->
+                    <div id="adminContent-upload" class="hidden bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <h4 class="font-bold text-slate-800 text-base border-b pb-2">Publier ou Insérer un Fichier Numérique</h4>
+                        
+                        <form onsubmit="handleUploadDocument(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Titre du Document *</label>
+                                    <input type="text" id="docTitle" required placeholder="Ex: Note de service - Rentrée des classes" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Catégorie *</label>
+                                    <select id="docCategory" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                                        <option value="Circulaires & Notes">Circulaires & Notes de Service</option>
+                                        <option value="Formulaires Administratifs">Formulaires Administratifs</option>
+                                        <option value="Examens & CEPE">Examens & CEPE</option>
+                                        <option value="Guides Pédagogiques">Guides Pédagogiques</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Type de fichier *</label>
+                                    <select id="docFileType" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                                        <option value="PDF">Document PDF (.pdf)</option>
+                                        <option value="Word">Document Word (.docx)</option>
+                                        <option value="Excel">Tableur Excel (.xlsx)</option>
+                                        <option value="Image/Scan">Image / Scan (.png, .jpg)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Fichier numérique (Simulé / Fictif)</label>
+                                    <input type="file" id="docFileInput" class="w-full text-xs text-slate-500 border border-slate-300 rounded-lg p-2 focus:outline-none bg-slate-50">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Description courte</label>
+                                <textarea id="docDesc" rows="2" placeholder="Brève explication du contenu du fichier..." class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="bg-brand-green hover:bg-emerald-600 text-white font-bold py-2.5 px-6 rounded-lg shadow text-sm transition">
+                                <i class="fa-solid fa-plus mr-1"></i> Mettre en ligne le document
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- TAB 3: Change Admin Password -->
+                    <div id="adminContent-password" class="hidden bg-white p-6 rounded-xl border border-slate-200 shadow-sm max-w-lg mx-auto space-y-4">
+                        <h4 class="font-bold text-slate-800 text-base border-b pb-2">Modifier le Mot de Passe Administrateur</h4>
+
+                        <form onsubmit="handleChangePassword(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mot de passe actuel *</label>
+                                <input type="password" id="currentPassInput" required class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nouveau mot de passe *</label>
+                                <input type="password" id="newPassInput" required minlength="4" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Confirmer le nouveau mot de passe *</label>
+                                <input type="password" id="confirmPassInput" required minlength="4" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none">
+                            </div>
+
+                            <div id="pwdSuccessMsg" class="hidden text-xs text-emerald-700 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 font-medium">
+                                Le mot de passe a été modifié avec succès !
+                            </div>
+
+                            <div id="pwdErrMsg" class="hidden text-xs text-red-600 bg-red-50 p-2.5 rounded-lg border border-red-200 font-medium">
+                                Identifiant actuel erroné ou mots de passe non identiques.
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-blue hover:bg-brand-blueDark text-white font-bold py-2.5 rounded-lg shadow text-sm transition">
+                                Enregistrer le nouveau mot de passe
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl hidden z-50 flex items-center space-x-3 text-sm border border-slate-700">
+        <i class="fa-solid fa-circle-check text-brand-greenLight text-lg" id="toastIcon"></i>
+        <span id="toastMsg">Action réussie !</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-blueDark text-white py-12 border-t-4 border-brand-green">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-8 h-8 bg-brand-green rounded-lg flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="font-extrabold text-lg">IEPP TÉHINI</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Inspection de l'Enseignement Préscolaire et Primaire du Département de Téhini. Direction Régionale de l'Éducation Nationale et de l'Alphabétisation (DRENA Bouna).
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm text-brand-greenLight uppercase tracking-wider mb-3">Liens Utiles</h4>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li><a href="#presentation" class="hover:underline">&rarr; Organigramme & Directeurs</a></li>
+                        <li><a href="#fichiers" class="hover:underline">&rarr; Formulaires & Actes Administratifs</a></li>
+                        <li><a href="#suggestions" class="hover:underline">&rarr; Boîte aux Lettres & Suggestions</a></li>
+                        <li><a href="https://www.education.gouv.ci" target="_blank" class="hover:underline">&rarr; Ministère de l'Éducation Nationale (MENA)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm text-brand-greenLight uppercase tracking-wider mb-3">Contacts Officiels</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed space-y-1">
+                        <div><i class="fa-solid fa-building mr-1.5 text-brand-greenLight"></i> Chef-lieu de Sous-Préfecture, Téhini</div>
+                        <div><i class="fa-solid fa-phone mr-1.5 text-brand-greenLight"></i> +225 27 07 20 22 96</div>
+                        <div><i class="fa-solid fa-envelope mr-1.5 text-brand-greenLight"></i> iepptehini@education.gouv.ci</div>
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-blue-900/60 text-center text-xs text-slate-400">
+                &copy; 2026 IEPP Téhini - République de Côte d'Ivoire. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DATA STATE & INITIALIZATION
+        // ==========================================
+
+        // Dynamic State Storage
+        let currentAdminPassword = "admin";
+        let isAdminLoggedIn = false;
+
+        // Conseillers Pédagogiques Data
+        const cpData = [
+            { name: "M. KOUASSI Koffi Michel", role: "Conseiller Pédagogique", focus: "Formation Continue & Pédagogie", phone: "+225 07 08 11 22 33" },
+            { name: "M. OUATTARA Salifou", role: "Conseiller Pédagogique", focus: "Examens, Concours & Évaluations", phone: "+225 05 44 33 22 11" },
+            { name: "Mme KONAN Amenan Chantal", role: "Conseillère Pédagogique", focus: "Vie Scolaire & Enseignement Préscolaire", phone: "+225 07 55 66 77 88" },
+            { name: "M. DIABATÉ Mamadou", role: "Conseiller Pédagogique", focus: "Alphabétisation & Statistiques", phone: "+225 01 22 33 44 55" },
+            { name: "M. KPAN Droh Alexis", role: "Secrétaire Général", focus: "Administration & Courriers", phone: "+225 27 07 20 22 96" },
+            { name: "Mme YAO Adjoua Patricia", role: "Gestionnaire RH", focus: "Suivi du Personnel & Carrières", phone: "+225 07 99 88 77 66" }
+        ];
+
+        // Directeurs d'Écoles Actuels Data
+        const directorsData = [
+            { name: "M. CAMARA Bakary", school: "EPP Téhini 1", sector: "Téhini Centre", type: "Primaire Public", phone: "07 09 12 34 56" },
+            { name: "Mme KOUAMÉ Akissi Berthe", school: "CEP Maternelle Téhini", sector: "Téhini Centre", type: "Préscolaire", phone: "05 01 23 45 67" },
+            { name: "M. TRAORÉ Souleymane", school: "EPP Téhini 2", sector: "Téhini Centre", type: "Primaire Public", phone: "07 48 90 12 34" },
+            { name: "M. SILUÉ Yacouba", school: "EPP Téhini 3", sector: "Téhini Centre", type: "Primaire Public", phone: "01 02 03 04 05" },
+            { name: "M. N'GUESSAN Koffi Jean", school: "EPP Gogo 1", sector: "Secteur Gogo", type: "Primaire Public", phone: "07 11 22 33 44" },
+            { name: "M. SANOGO Brahima", school: "EPP Gogo 2", sector: "Secteur Gogo", type: "Primaire Public", phone: "05 66 77 88 99" },
+            { name: "M. DIARRASSOUBA Drissa", school: "EPP Tougbo 1", sector: "Secteur Tougbo", type: "Primaire Public", phone: "07 88 99 00 11" },
+            { name: "M. KOUADIO N'Dri Philippe", school: "EPP Tougbo 2", sector: "Secteur Tougbo", type: "Primaire Public", phone: "01 44 55 66 77" },
+            { name: "M. BONY Serge Martial", school: "EPP Bounkani-Nord", sector: "Bounkani-Nord", type: "Primaire Public", phone: "07 33 44 55 66" },
+            { name: "Mme CISSÉ Fanta", school: "EPP Klamoun", sector: "Téhini Sud", type: "Primaire Public", phone: "05 22 11 00 99" },
+            { name: "M. TIECOURA Alain", school: "EPP Memji", sector: "Secteur Tougbo", type: "Primaire Public", phone: "07 77 88 99 00" },
+            { name: "Mme AKA Eugénie", school: "EPP Démbasso", sector: "Secteur Gogo", type: "Primaire Public", phone: "01 99 88 77 66" }
+        ];
+
+        // Documents Repository Initial State
+        let documentsState = [
+            { id: 1, title: "Demande de Congé de Maternité / Maladie", category: "Formulaires Administratifs", type: "PDF", size: "340 Ko", date: "15 Janv 2026" },
+            { id: 2, title: "Fiche d'Évaluation Trimestrielle des Apprentissages", category: "Guides Pédagogiques", type: "Word", size: "1.2 Mo", date: "02 Févr 2026" },
+            { id: 3, title: "Calendrier Officiel des Épreuves du CEPE 2026", category: "Examens & CEPE", type: "PDF", size: "520 Ko", date: "10 Févr 2026" },
+            { id: 4, title: "Note Circulaire : Modalités de suivi PENAPAS au CP", category: "Circulaires & Notes", type: "PDF", size: "410 Ko", date: "18 Févr 2026" }
+        ];
+
+        // Private Messages State (Pre-filled with samples)
+        let messagesState = [
+            {
+                id: 101,
+                role: "Parent d'Élève",
+                name: "M. KAMAGATÉ Youssouf",
+                phone: "07 12 34 56 78",
+                school: "EPP Téhini 1",
+                subject: "Demande de précision sur la cantine scolaire",
+                body: "Bonjour M. l'Inspecteur, je voudrais savoir à quelle date précise la cantine sera rouverte pour le deuxième trimestre.",
+                date: "24 Fév 2026 - 10:15",
+                read: false
+            },
+            {
+                id: 102,
+                role: "Directeur d'École",
+                name: "M. N'GUESSAN Koffi Jean",
+                phone: "07 11 22 33 44",
+                school: "EPP Gogo 1",
+                subject: "Rapport de besoin en manuels scolaires CP",
+                body: "Message confidentiel : Nous avons enregistré un effectif supplémentaire de 14 élèves au CP1. Serait-il possible de recevoir un lot complémentaire de kits ?",
+                date: "25 Fév 2026 - 08:30",
+                read: false
+            }
+        ];
+
+        // ==========================================
+        // UI RENDERING FUNCTIONS
+        // ==========================================
+
+        window.onload = function() {
+            renderConseillers();
+            renderDirectorsTable();
+            renderDocuments();
+            updateUnreadMessagesCount();
+        };
+
+        function renderConseillers() {
+            const cpGrid = document.getElementById('cpGrid');
+            cpGrid.innerHTML = cpData.map(cp => `
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-brand-blue transition">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-10 h-10 rounded-lg bg-blue-100 text-brand-blue flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">${cp.name}</h4>
+                            <p class="text-xs text-brand-green font-semibold">${cp.role}</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-2"><strong>Missions :</strong> ${cp.focus}</p>
+                    <p class="text-xs text-slate-400"><i class="fa-solid fa-phone mr-1"></i> ${cp.phone}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderDirectorsTable(filterText = '') {
+            const tbody = document.getElementById('directorsTableBody');
+            const filtered = directorsData.filter(d => 
+                d.name.toLowerCase().includes(filterText.toLowerCase()) || 
+                d.school.toLowerCase().includes(filterText.toLowerCase()) ||
+                d.sector.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">Aucun directeur trouvé pour cette recherche.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(d => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-3 px-4 font-bold text-slate-800">${d.name}</td>
+                    <td class="py-3 px-4 font-semibold text-brand-blue">${d.school}</td>
+                    <td class="py-3 px-4"><span class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded">${d.sector}</span></td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${d.type}</td>
+                    <td class="py-3 px-4 text-right font-mono text-xs text-slate-600">${d.phone}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterDirectors() {
+            const query = document.getElementById('searchDirector').value;
+            renderDirectorsTable(query);
+        }
+
+        function renderDocuments() {
+            const grid = document.getElementById('documentsGrid');
+            const query = document.getElementById('searchDocInput').value.toLowerCase();
+            
+            const filtered = documentsState.filter(doc => 
+                doc.title.toLowerCase().includes(query) || 
+                doc.category.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-400 text-sm">Aucun document trouvé.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(doc => `
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-blue-100 text-brand-blue text-[11px] font-bold px-2.5 py-0.5 rounded-full">${doc.category}</span>
+                            <span class="text-xs font-bold text-slate-400 uppercase">${doc.type}</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm mb-2 leading-snug">${doc.title}</h4>
+                        <p class="text-xs text-slate-400 mb-4"><i class="fa-solid fa-clock mr-1"></i> Publié le ${doc.date} • ${doc.size}</p>
+                    </div>
+                    <button onclick="simulateDownload('${doc.title}')" class="w-full bg-white hover:bg-brand-blue hover:text-white text-brand-blue font-bold text-xs py-2 px-4 rounded-xl border border-brand-blue/30 transition flex items-center justify-center space-x-1">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Télécharger Fichier</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // TAB SWITCHING & UI NAVIGATION
+        // ==========================================
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-brand-blue', 'text-brand-blue');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+
+            document.getElementById(`tab-${tabName}`).classList.add('border-brand-blue', 'text-brand-blue');
+            document.getElementById(`tab-${tabName}`).classList.remove('border-transparent', 'text-slate-500');
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function dismissFlash() {
+            document.getElementById('flashBanner').classList.add('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function simulateDownload(title) {
+            showToast(`Téléchargement de : "${title}" en cours...`);
+        }
+
+        // ==========================================
+        // SUGGESTIONS & PRIVATE MESSAGES (USER SIDE)
+        // ==========================================
+
+        function handleSendSuggestion(e) {
+            e.preventDefault();
+            
+            const role = document.getElementById('senderRole').value;
+            const name = document.getElementById('senderName').value;
+            const phone = document.getElementById('senderPhone').value;
+            const school = document.getElementById('senderSchool').value || 'Non spécifiée';
+            const subject = document.getElementById('msgSubject').value;
+            const body = document.getElementById('msgBody').value;
+
+            const newMsg = {
+                id: Date.now(),
+                role: role,
+                name: name,
+                phone: phone,
+                school: school,
+                subject: subject,
+                body: body,
+                date: new Date().toLocaleDateString('fr-FR') + ' - ' + new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute:'2-digit'}),
+                read: false
+            };
+
+            messagesState.unshift(newMsg);
+            updateUnreadMessagesCount();
+            
+            document.getElementById('suggestionForm').reset();
+            showToast("Votre message privé a été transmis confidentiellement à l'administration.");
+        }
+
+        // ==========================================
+        // ADMIN PANEL & AUTHENTICATION
+        // ==========================================
+
+        function openLoginModal() {
+            document.getElementById('adminModal').classList.remove('hidden');
+            if (isAdminLoggedIn) {
+                showAdminDashboard();
+            } else {
+                showLoginForm();
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        function showLoginForm() {
+            document.getElementById('adminLoginForm').classList.remove('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('adminHeaderSub').innerText = "Connexion requise";
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('adminLoginForm').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            document.getElementById('adminHeaderSub').innerText = "Session Active (Super-Administrateur)";
+            renderAdminMessages();
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+
+            if (user === 'admin' && pass === currentAdminPassword) {
+                isAdminLoggedIn = true;
+                document.getElementById('loginError').classList.add('hidden');
+                showAdminDashboard();
+                showToast("Connexion administrateur réussie !");
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        function adminLogout() {
+            isAdminLoggedIn = false;
+            showLoginForm();
+            showToast("Déconnexion de l'espace d'administration.");
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(b => {
+                b.classList.remove('bg-brand-blue', 'text-white');
+                b.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            
+            document.getElementById(`adminTab-${tab}`).classList.remove('bg-slate-100', 'text-slate-700');
+            document.getElementById(`adminTab-${tab}`).classList.add('bg-brand-blue', 'text-white');
+
+            document.getElementById('adminContent-messages').classList.add('hidden');
+            document.getElementById('adminContent-upload').classList.add('hidden');
+            document.getElementById('adminContent-password').classList.add('hidden');
+
+            document.getElementById(`adminContent-${tab}`).classList.remove('hidden');
+        }
+
+        // ==========================================
+        // ADMIN DASHBOARD ACTIONS
+        // ==========================================
+
+        function updateUnreadMessagesCount() {
+            const count = messagesState.filter(m => !m.read).length;
+            const badge = document.getElementById('msgCountBadge');
+            if (badge) badge.innerText = count;
+        }
+
+        function renderAdminMessages() {
+            const list = document.getElementById('messagesList');
+            updateUnreadMessagesCount();
+
+            if (messagesState.length === 0) {
+                list.innerHTML = `<div class="bg-white p-6 rounded-xl text-center text-slate-400 text-xs">Aucun message reçu pour le moment.</div>`;
+                return;
+            }
+
+            list.innerHTML = messagesState.map(msg => `
+                <div class="bg-white p-4 rounded-xl border ${msg.read ? 'border-slate-200' : 'border-emerald-400 bg-emerald-50/20'} shadow-sm space-y-2">
+                    <div class="flex flex-wrap justify-between items-start gap-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-brand-blue text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${msg.role}</span>
+                            <span class="font-bold text-slate-800 text-sm">${msg.name}</span>
+                            <span class="text-xs text-slate-500">(${msg.school})</span>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono">${msg.date}</span>
+                    </div>
+
+                    <h5 class="font-bold text-brand-blue text-sm">${msg.subject}</h5>
+                    <p class="text-xs text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100 leading-relaxed">${msg.body}</p>
+
+                    <div class="flex justify-between items-center text-xs pt-1 border-t border-slate-100">
+                        <span class="text-slate-500"><i class="fa-solid fa-phone mr-1"></i> Contact: <strong>${msg.phone}</strong></span>
+                        <div class="flex space-x-2">
+                            ${!msg.read ? `<button onclick="markAsRead(${msg.id})" class="text-emerald-700 hover:underline font-bold"><i class="fa-solid fa-check mr-1"></i>Marquer comme lu</button>` : '<span class="text-slate-400"><i class="fa-solid fa-check-double mr-1"></i>Lu</span>'}
+                            <button onclick="deleteMessage(${msg.id})" class="text-red-600 hover:underline font-bold ml-3"><i class="fa-solid fa-trash mr-1"></i>Supprimer</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function markAsRead(id) {
+            const msg = messagesState.find(m => m.id === id);
+            if (msg) msg.read = true;
+            renderAdminMessages();
+        }
+
+        function deleteMessage(id) {
+            messagesState = messagesState.filter(m => m.id !== id);
+            renderAdminMessages();
+            showToast("Message supprimé.");
+        }
+
+        function handleUploadDocument(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('docTitle').value;
+            const category = document.getElementById('docCategory').value;
+            const type = document.getElementById('docFileType').value;
+            const desc = document.getElementById('docDesc').value;
+
+            const newDoc = {
+                id: Date.now(),
+                title: title,
+                category: category,
+                type: type,
+                size: "480 Ko",
+                date: new Date().toLocaleDateString('fr-FR', {day:'2-digit', month:'short', year:'numeric'})
+            };
+
+            documentsState.unshift(newDoc);
+            renderDocuments();
+
+            e.target.reset();
+            showToast("Nouveau document numérique publié avec succès !");
+            switchAdminTab('messages');
+        }
+
+        function handleChangePassword(e) {
+            e.preventDefault();
+            const curr = document.getElementById('currentPassInput').value;
+            const newP = document.getElementById('newPassInput').value;
+            const confP = document.getElementById('confirmPassInput').value;
+
+            const succ = document.getElementById('pwdSuccessMsg');
+            const err = document.getElementById('pwdErrMsg');
+
+            succ.classList.add('hidden');
+            err.classList.add('hidden');
+
+            if (curr !== currentAdminPassword) {
+                err.innerText = "Le mot de passe actuel saisi est incorrect.";
+                err.classList.remove('hidden');
+                return;
+            }
+
+            if (newP !== confP) {
+                err.innerText = "Les nouveaux mots de passe ne correspondent pas.";
+                err.classList.remove('hidden');
+                return;
+            }
+
+            currentAdminPassword = newP;
+            succ.classList.remove('hidden');
+            e.target.reset();
+            showToast("Mot de passe administrateur mis à jour !");
+        }
+    </script>
+</body>
+</html>
